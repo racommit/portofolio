@@ -478,6 +478,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px}
     var extensions = ['jpg', 'png', 'JPG', 'PNG'];
     var maxIndex = 30;
     var loadedCertificates = [];
+    var missCount = 0;
 
     function checkCertificates(index) {
       if(index > maxIndex) {
@@ -488,11 +489,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px}
       var extIndex = 0;
       function tryExtension() {
         if(extIndex >= extensions.length) {
-          loadedCertificates.push({
-            src: 'img/sertif' + index + '.jpg',
-            title: 'Sertifikat ' + index,
-            isPlaceholder: true
-          });
+          // file tidak ada: lewati, berhenti setelah 3 nomor berturut-turut kosong
+          missCount++;
+          if(missCount >= 3) { populateAchievementRows(loadedCertificates); return; }
           checkCertificates(index + 1);
           return;
         }
@@ -502,6 +501,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px}
         var testImg = new Image();
 
         testImg.onload = function() {
+          missCount = 0;
           loadedCertificates.push({
             src: imgPath,
             title: 'Sertifikat ' + index,
@@ -528,7 +528,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px}
           rowCerts.reverse();
         }
 
-        var displayList = rowCerts.concat(rowCerts).concat(rowCerts);
+        // ulangi daftar sampai cukup panjang untuk memenuhi layar, lalu 3 salinan agar loop mulus
+        var base = [];
+        var reps = Math.max(1, Math.ceil(1600 / (rowCerts.length * 236)));
+        for(var r = 0; r < reps; r++) base = base.concat(rowCerts);
+        var displayList = base.concat(base).concat(base);
 
         displayList.forEach(function(cert){
           var btn = document.createElement('button');
