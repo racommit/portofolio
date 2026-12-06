@@ -84,9 +84,14 @@ nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,
 .wrow.on{padding-left:14px}
 .wrow.on .warr{transform:translateX(6px);color:var(--tx)}
 .wprev{position:sticky;top:90px}
-.wframe{aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 24px 48px -28px rgba(0,0,0,.35)}
-.wframe img{width:100%;height:100%;object-fit:cover;transition:opacity .2s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
-.wframe img.swap{opacity:0;transform:scale(1.03)}
+.wframe{height:min(480px,60vh);display:flex;align-items:center;justify-content:center}
+.wframe img{display:block;transition:opacity .2s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.wframe img.swap{opacity:0;transform:scale(.97)}
+/* landscape (web / desktop screenshots): cropped 16:10 card */
+.wframe.land img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;box-shadow:0 24px 48px -28px rgba(0,0,0,.35)}
+/* portrait (mobile screenshots): shown in full, scaled to the stage height, in a slim phone bezel */
+.wframe.port img{height:calc(100% - 14px);width:auto;max-width:100%;object-fit:contain;border-radius:26px;box-shadow:0 0 0 7px #0b0f14,0 34px 60px -26px rgba(0,0,0,.55)}
+[data-theme=dark] .wframe.port img{box-shadow:0 0 0 7px #2b323c,0 34px 60px -26px rgba(0,0,0,.8)}
 .wmeta{padding:16px 2px 0}
 .wmeta .chips{margin:8px 0 0;min-height:28px}
 @media(max-width:820px){
@@ -96,6 +101,7 @@ nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,
   .wrow{grid-template-columns:minmax(0,1fr) 24px;padding:20px 0;gap:10px 12px}
   .wn,.wc{display:none}
   .wthumb{display:block;grid-column:1/-1;width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:12px}
+  .wthumb.port{aspect-ratio:auto;width:auto;max-width:100%;max-height:340px;object-fit:contain;justify-self:center;border-radius:20px}
   .wt{grid-column:1;grid-row:2}.warr{grid-column:2;grid-row:2}
   .wrow.on{padding-left:0}
   .wlist.hov .wrow:not(.on){opacity:1}
@@ -128,13 +134,11 @@ nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,
   from{transform:translateX(calc(var(--loop,0px) * -1))}
   to{transform:translateX(0)}
 }
-  to{transform:translateX(0)}
-}
 
 .ach-img-item{
   flex:none;
-  width:220px;
-  height:130px;
+  width:170px;
+  height:100px;
   border-radius:8px;
   overflow:hidden;
   border:1px solid var(--line);
@@ -221,13 +225,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px}
 .copy{margin-top:40px;font-size:.8rem;color:var(--mut)}
 
 /* modal */
-.achievement-mbox{max-width:760px}
+.achievement-mbox{max-width:600px}
 #achievementClose{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:1.2rem;cursor:pointer;z-index:1}
-#achievementImage{max-height:62vh;object-fit:contain;background:var(--bg2)}
+#achievementImage{max-height:56vh;object-fit:contain;background:var(--bg2)}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.on{display:flex}
 .mbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:620px;width:100%;max-height:90vh;overflow:auto}
 .mbox img{width:100%;border-bottom:1px solid var(--line)}
+#mi{max-height:54vh;object-fit:contain;background:var(--bg2)}
 .mbody{padding:22px}
 .mbody h3{font-size:1.3rem;margin:2px 0 8px}
 .mbody p{color:var(--mut);font-size:.92rem;margin-bottom:14px}

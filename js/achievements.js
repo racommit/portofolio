@@ -34,13 +34,13 @@
   }
 
   // ---------- 2. Render baris marquee ----------
-  var ITEM = 236; // lebar kartu 220 + gap 16
+  var ITEM = 186; // lebar kartu 170 + gap 16 (samakan dengan .ach-img-item di CSS)
   function card(cert, eager){
     var btn = document.createElement('button');
     btn.className = 'ach-img-item';          // punya skeleton shimmer sampai gambar siap
     btn.type = 'button';
     var img = new Image();
-    img.alt = cert.title; img.width = 220; img.height = 130;
+    img.alt = cert.title; img.width = 170; img.height = 100;
     img.decoding = 'async';
     img.loading = eager ? 'eager' : 'lazy';
     if(eager) img.fetchPriority = 'high';

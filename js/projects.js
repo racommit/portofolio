@@ -12,7 +12,7 @@
 
   var list=document.getElementById('grid');
   var wimg=document.getElementById('wimg'),wcat=document.getElementById('wcat'),
-      wchips=document.getElementById('wchips');
+      wchips=document.getElementById('wchips'),wframe=document.querySelector('.wframe');
   var rows=[],cur=-1;
 
   function chips(a){return a.map(function(t){return'<span>'+t+'</span>'}).join('')}
@@ -24,8 +24,15 @@
     rows.forEach(function(r,k){r.classList.toggle('on',k===i)});
     wimg.classList.add('swap');
     setTimeout(function(){
+      if(cur!==i)return;                       // sudah pindah baris lain
+      wimg.onload=wimg.onerror=function(){
+        // gambar tinggi (screenshot mobile) => tampil penuh potret; selain itu => kartu landscape
+        var portrait=wimg.naturalHeight>wimg.naturalWidth*1.15;
+        wframe.classList.toggle('port',portrait);
+        wframe.classList.toggle('land',!portrait);
+        wimg.classList.remove('swap');
+      };
       wimg.src='img/projects/'+p[6];wimg.alt=p[0];
-      wimg.classList.remove('swap');
     },140);
     wcat.textContent=p[1];
     wchips.innerHTML=chips(p[4]);
@@ -40,6 +47,8 @@
       '<span class="wt"><h3>'+p[0]+'</h3><p>'+p[2]+'</p></span>'+
       '<span class="wc">'+p[1]+'</span>'+
       '<span class="warr" aria-hidden="true">→</span>';
+    var th=b.querySelector('.wthumb');
+    th.addEventListener('load',function(){th.classList.toggle('port',th.naturalHeight>th.naturalWidth*1.15)});
     b.addEventListener('mouseenter',function(){list.classList.add('hov');setActive(i)});
     b.addEventListener('focus',function(){setActive(i)});
     b.onclick=function(){openProj(i)};

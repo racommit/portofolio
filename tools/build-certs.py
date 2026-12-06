@@ -7,7 +7,7 @@ Usage (from the project root):
     python3 tools/build-certs.py
 
 Reads  : img/sertif1.jpg, img/sertif2.png, ... (any case, jpg/jpeg/png/webp)
-Writes : img/thumbs/sertifN.webp   (480px wide, ~20-40 KB each)
+Writes : img/thumbs/sertifN.webp   (400px wide, ~15-30 KB each)
          js/certs.js               (list of certificates; loaded by index.html)
 Run it again whenever you add or remove a certificate.
 """
@@ -17,7 +17,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG, THUMBS = ROOT / "img", ROOT / "img" / "thumbs"
-WIDTH, QUALITY = 480, 78          # 2x the 220px card, so it stays sharp on retina
+WIDTH, QUALITY = 400, 78          # ~2x the 170px card, so it stays sharp on retina
 pat = re.compile(r"^sertif(\d+)\.(jpe?g|png|webp)$", re.I)
 
 files = sorted(
